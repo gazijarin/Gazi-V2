@@ -6,7 +6,6 @@ import Projects from "./components/Projects";
 import HardwareProjects from "./components/HardwareProjects";
 import ProjectLog from "./components/ProjectLog";
 import Art from "./components/Art";
-import ArtGallery from "./components/ArtGallery";
 import Credits from "./components/Credits";
 import NavBar from "./components/NavBar";
 import SidebarNav from "./components/SidebarNav";
@@ -86,7 +85,6 @@ function App() {
               </>
             }
           />
-          <Route path="/art" element={<ArtGallery />} />
           <Route path="/hardware/:projectId" element={<ProjectLog />} />
         </Routes>
       </div>

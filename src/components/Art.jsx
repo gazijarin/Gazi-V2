@@ -1,7 +1,6 @@
 import React from "react";
 import "../styles/Art.css";
 import FadeInSection from "./FadeInSection";
-import { Link } from "react-router-dom";
 
 const Art = () => {
   const topArt = [
@@ -17,9 +16,9 @@ const Art = () => {
     <div id="art">
       <div className="section-header">
         <span className="section-title">/ art</span>
-        <Link to="/art" className="explore-link">
+        <a href="/art" className="explore-link">
           Explore collection
-        </Link>
+        </a>
       </div>
       <FadeInSection delay="200ms">
         <div className="art-description">
@@ -31,7 +30,7 @@ const Art = () => {
           {topArt.map((art, i) => (
             <FadeInSection key={i} delay={(i + 1) * 100 + "ms"}>
               <div className="art-card">
-                <img src={art.src} alt={art.title} className="art-image" />
+                <img src={art.src} alt={art.title} className="art-image" loading="lazy" decoding="async" />
               </div>
             </FadeInSection>
           ))}
