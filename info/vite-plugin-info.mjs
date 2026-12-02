@@ -1,12 +1,12 @@
-// Builds the standalone pages (/info and /art) alongside the React site.
+// Builds the standalone pages (/links and /art) alongside the React site.
 //
-// - `npm run build` writes info.html + info/index.html and art.html +
-//   art/index.html, so gazijarin.com/info and gazijarin.com/art (with or
+// - `npm run build` writes links.html + links/index.html and art.html +
+//   art/index.html, so gazijarin.com/links and gazijarin.com/art (with or
 //   without a trailing slash) load directly, with no redirect and no 404.
 //   (GitHub Pages can't route React paths on a fresh load.)
 // - Art images are resized to phone/desktop sizes during the build (needs the
 //   `sharp` dev dependency; without it the page just uses the originals).
-// - `npm run dev` serves both live at http://localhost:5173/info and /art.
+// - `npm run dev` serves both live at http://localhost:5173/links and /art.
 
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -23,7 +23,7 @@ async function renderInfo() {
   try {
     yt = JSON.parse(await readFile(path.join(dir, "youtube.json"), "utf8"));
   } catch {
-    console.warn("[info] info/youtube.json missing; run `npm run info:youtube`.");
+    console.warn("[links] info/youtube.json missing; run `npm run links:youtube`.");
   }
   return renderInfoPage(config, yt);
 }
@@ -112,9 +112,9 @@ export default function infoPage() {
   const serve = (server) => {
     server.middlewares.use(async (req, res, next) => {
       const url = (req.url || "").split("?")[0].replace(/\/$/, "").replace(/\.html$/, "");
-      if (url !== "/info" && url !== "/art") return next();
+      if (url !== "/links" && url !== "/art") return next();
       try {
-        const html = url === "/info" ? await renderInfo() : (await renderArt({ optimize: false })).html;
+        const html = url === "/links" ? await renderInfo() : (await renderArt({ optimize: false })).html;
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         res.end(html);
       } catch (err) {
@@ -128,8 +128,8 @@ export default function infoPage() {
     configureServer: serve,
     async generateBundle() {
       const info = await renderInfo();
-      this.emitFile({ type: "asset", fileName: "info.html", source: info });
-      this.emitFile({ type: "asset", fileName: "info/index.html", source: info });
+      this.emitFile({ type: "asset", fileName: "links.html", source: info });
+      this.emitFile({ type: "asset", fileName: "links/index.html", source: info });
 
       const art = await renderArt({ optimize: true });
       this.emitFile({ type: "asset", fileName: "art.html", source: art.html });

@@ -1,4 +1,4 @@
-// Renders gazijarin.com/art as one static HTML file: same theme as /info,
+// Renders gazijarin.com/art as one static HTML file: same theme as /links,
 // no React, resized images that load as you scroll, tap to view full size.
 // The list of pieces lives in art.config.mjs.
 
@@ -7,15 +7,15 @@ import { BASE_CSS, SITE, esc, svg, headTags } from "./theme.mjs";
 const PAGE_URL = `${SITE}/art`;
 
 const CSS = /* css */ `
-.wrap{max-width:1040px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
+.wrap{max-width:1040px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
 .back{display:inline-flex;align-items:center;gap:6px;padding:10px 4px 10px 0;font-size:1.1rem;color:var(--light-slate);transition:color .2s}
 .back svg{width:18px;height:18px;transition:transform .2s}
 .title{margin-top:10px;font-size:1.9rem}
 .desc{max-width:600px;margin-top:8px;font-size:1.15rem;line-height:1.3;color:var(--slate)}
-.grid{margin-top:22px;column-count:2;column-gap:10px}
-.grid.js{display:flex;align-items:flex-start;gap:10px;column-count:auto}
-.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
-.piece{position:relative;display:block;margin-bottom:10px;border-radius:10px;overflow:hidden;background:var(--light-navy);break-inside:avoid;transition:transform .25s}
+.grid{margin-top:24px;column-count:2;column-gap:12px}
+.grid.js{display:flex;align-items:flex-start;gap:12px;column-count:auto}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.piece{position:relative;display:block;margin-bottom:10px;border-radius:10px;overflow:hidden;background:var(--light-navy);break-inside:avoid;transition:transform .25s;margin-bottom:12px}
 .js .piece{margin-bottom:0}
 .piece img{display:block;width:100%;height:auto;transition:opacity .45s}
 .js .piece img{opacity:0}

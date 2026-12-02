@@ -1,7 +1,7 @@
 // Pulls your newest videos (not Shorts) from YouTube's public RSS feed
-// (no API key needed) and saves them to info/youtube.json for the /info page.
+// (no API key needed) and saves them to info/youtube.json for the /links page.
 //
-// Run locally with: npm run info:youtube
+// Run locally with: npm run links:youtube
 // The deploy workflow runs it every few hours. If YouTube can't be reached,
 // it keeps the last saved list, so the page never breaks.
 

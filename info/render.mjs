@@ -1,11 +1,11 @@
-// Renders the /info link-in-bio page as one static HTML file.
+// Renders the /links link-in-bio page as one static HTML file.
 // No React, no framework, no third-party scripts, so it loads fast on slow
 // mobile networks and inside Instagram / TikTok in-app browsers.
 // Content lives in links.config.mjs; this file is layout + styles.
 
 import { BASE_CSS, SITE, esc, svg, headTags } from "./theme.mjs";
 
-const PAGE_URL = `${SITE}/info`;
+const PAGE_URL = `${SITE}/links`;
 
 // Time zones -> country codes, for `hideIn` (no IP lookup or tracking needed).
 const TZ_COUNTRY = { "Asia/Kolkata": "IN", "Asia/Calcutta": "IN" };
@@ -92,7 +92,7 @@ function renderSection(section, idx) {
 }
 
 const CSS = /* css */ `
-.wrap{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
+.wrap{max-width:560px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(var(--pad),env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(var(--pad),env(safe-area-inset-left))}
 .top{display:flex;align-items:center;gap:16px}
 .avatar{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 10px 28px -10px var(--dark-navy);background:var(--light-navy)}
 .who{min-width:0}
@@ -104,13 +104,13 @@ h1{font-size:1.95rem;line-height:1.05;font-weight:700;color:var(--lightest-slate
 .loc{color:var(--light-slate)}
 .loc svg{color:var(--green)}
 .site{padding:11px 0;margin:-11px 0}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
 .socials{display:flex;flex-wrap:wrap;gap:4px;margin-left:-10px}
 .socials a,.share{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--lightest-slate);transition:color .2s,background-color .2s,transform .2s}
 .socials svg{width:23px;height:23px}
 .share{flex:none;border:1px solid var(--lightest-navy);background:rgba(17,34,64,.7);color:var(--light-slate);cursor:pointer;padding:0}
 .share svg{width:20px;height:20px}
-.contact{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:6px;font-size:1.05rem;line-height:1.2}
+.contact{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:8px;font-size:1.05rem;line-height:1.2}
 .contact li{display:flex;align-items:center;gap:7px;min-width:0}
 .cic{flex:none;width:16px;height:16px;color:var(--slate)}
 .cl{color:var(--slate)}
@@ -125,10 +125,10 @@ h1{font-size:1.95rem;line-height:1.05;font-weight:700;color:var(--lightest-slate
 .row{display:flex;gap:10px}
 .row .card{flex:1;min-width:0}
 .row .copy{width:56px;height:auto;border:1px solid var(--lightest-navy);border-radius:16px;background:var(--light-navy)}
-.sec{margin-top:30px}
-.sec h2{margin-bottom:12px}
-.links{display:grid;gap:12px}
-.card{display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 14px 12px 12px;background:var(--light-navy);border:1px solid var(--lightest-navy);border-radius:16px;color:var(--lightest-slate);box-shadow:0 10px 30px -18px var(--dark-navy);transition:transform .2s,border-color .2s,background-color .2s}
+.sec{margin-top:40px}
+.sec h2{margin-bottom:16px}
+.links{display:grid;gap:16px}
+.card{display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 16px 14px 14px;background:var(--light-navy);border:1px solid var(--lightest-navy);border-radius:16px;color:var(--lightest-slate);box-shadow:0 10px 30px -18px var(--dark-navy);transition:transform .2s,border-color .2s,background-color .2s}
 .card.hl{border-color:rgba(100,255,218,.5);background:linear-gradient(135deg,rgba(100,255,218,.09),rgba(100,255,218,0) 60%),var(--light-navy)}
 .ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--green-tint);color:var(--green)}
 .ic svg{width:24px;height:24px}
@@ -140,7 +140,7 @@ h1{font-size:1.95rem;line-height:1.05;font-weight:700;color:var(--lightest-slate
 .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;display:grid;place-items:center;border-radius:14px;background:rgba(10,25,47,.78);border:1.5px solid var(--green);color:var(--green);transition:transform .2s,background-color .2s}
 .play svg{width:32px;height:32px}
-.vmeta{padding:10px 2px 0}
+.vmeta{padding:12px 2px 0}
 .vt{font-size:1.3rem;line-height:1.2;color:var(--lightest-slate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vd{display:flex;flex-wrap:wrap;align-items:center;margin-top:4px;font-size:1.05rem;color:var(--slate)}
 .subs{display:inline-flex;align-items:center;gap:5px;padding:9px 0;margin:-9px 0}
@@ -157,8 +157,8 @@ h1{font-size:1.95rem;line-height:1.05;font-weight:700;color:var(--lightest-slate
   .site:hover,.ce:hover{color:var(--green)}
 }
 @media (max-width:374px){.avatar{width:76px;height:76px}.top{gap:14px}}
-@media (max-width:359px){:root{--pad:12px}.avatar{width:72px;height:72px}.top{gap:12px}h1{font-size:1.75rem}.socials{gap:0}.ic{width:40px;height:40px}.card{gap:12px}.contact{column-gap:14px}}
-@media (min-width:600px){.wrap{padding-top:48px}.avatar{width:96px;height:96px}}
+@media (max-width:359px){:root{--pad:14px}.avatar{width:72px;height:72px}.top{gap:12px}h1{font-size:1.75rem}.socials{gap:0}.ic{width:40px;height:40px}.card{gap:12px}.contact{column-gap:14px}}
+@media (min-width:600px){.wrap{padding-top:56px}.avatar{width:96px;height:96px}}
 `;
 
 // Small enough to inline. Handles: tap-to-play video, share, copy email, "new" badge.

@@ -15,7 +15,7 @@ on:
     - cron: "17 */3 * * *"
 
 jobs:
-  # Fetches your latest YouTube uploads for gazijarin.com/info (no API key needed).
+  # Fetches your latest YouTube uploads for gazijarin.com/links (no API key needed).
   youtube:
     runs-on: ubuntu-latest
     permissions:

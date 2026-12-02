@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "info:youtube": "node scripts/update-youtube.mjs"
+    "links:youtube": "node scripts/update-youtube.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

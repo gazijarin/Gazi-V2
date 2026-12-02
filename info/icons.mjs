@@ -1,4 +1,4 @@
-// SVG icon paths used by the /info page (24x24 viewBox).
+// SVG icon paths used by the /links and /art pages (24x24 viewBox).
 // Brand icons: Simple Icons (CC0). UI icons: Material Icons via @mui/icons-material (Apache-2.0).
 // To add one, paste a 24x24 SVG path here and use its name in links.config.mjs.
 export const icons = {

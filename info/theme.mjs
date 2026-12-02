@@ -1,4 +1,4 @@
-// Shared look for the standalone pages (/info and /art): your site's navy +
+// Shared look for the standalone pages (/links and /art): your site's navy +
 // green palette and NTR font, plus small helpers.
 
 import { icons } from "./icons.mjs";
@@ -16,7 +16,7 @@ export const svg = (name, cls = "") => {
 
 export const BASE_CSS = /* css */ `
 @font-face{font-family:"NTR";src:url(/info-assets/ntr-latin.woff2) format("woff2");font-display:swap;ascent-override:88%;descent-override:30%;line-gap-override:0%}
-:root{--dark-navy:#020c1b;--navy:#0a192f;--light-navy:#112240;--lightest-navy:#233554;--slate:#8892b0;--light-slate:#a8b2d1;--lightest-slate:#ccd6f6;--white:#e6f1ff;--green:#64ffda;--green-tint:rgba(100,255,218,.1);--pad:16px;color-scheme:dark}
+:root{--dark-navy:#020c1b;--navy:#0a192f;--light-navy:#112240;--lightest-navy:#233554;--slate:#8892b0;--light-slate:#a8b2d1;--lightest-slate:#ccd6f6;--white:#e6f1ff;--green:#64ffda;--green-tint:rgba(100,255,218,.1);--pad:clamp(16px,5.4vw,24px);color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--navy)}
 body{margin:0;min-height:100vh;min-height:100svh;background:var(--navy);color:var(--lightest-slate);font-family:"NTR",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-size:1.125rem;line-height:1.3;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
@@ -29,7 +29,7 @@ p,h1,h2{margin:0}
 .sec h2>span,.title>span{color:var(--green);font-weight:400}
 .sec h2::after,.title::after{content:"";flex:1;height:1px;background:var(--lightest-navy);margin-left:6px}
 .dot{display:inline-block;width:4px;height:4px;margin:0 .55em;border-radius:50%;background:var(--green);opacity:.8;vertical-align:.3em}
-.home{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:40px auto 0;padding:12px 6px;font-size:1.1rem;color:var(--light-slate);transition:color .2s}
+.home{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:48px auto 0;padding:12px 6px;font-size:1.1rem;color:var(--light-slate);transition:color .2s}
 .home svg{width:18px;height:18px;transition:transform .2s}
 footer{text-align:center;font-size:1rem;color:var(--slate)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;padding:10px 18px 9px;border-radius:99px;background:var(--lightest-slate);color:var(--navy);font-size:1.1rem;transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}

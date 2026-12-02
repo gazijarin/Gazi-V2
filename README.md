@@ -34,15 +34,15 @@
    ```
 
 
-## 🔗 link-in-bio page (/info) and art gallery (/art)
+## 🔗 link-in-bio page (/links) and art gallery (/art)
 
 Two lightweight standalone pages (no React) built alongside the site, so they load fast everywhere, including Instagram and TikTok in-app browsers.
 
 - **Edit links, sections, socials and emails:** `info/links.config.mjs`
 - **Add art:** drop the image in `public/assets/art/` and add a line to `info/art.config.mjs`. Phone- and desktop-sized copies are made automatically at build time.
 - **Latest YouTube video:** updates automatically. The deploy workflow checks the channel every 3 hours and redeploys only when there's a new video. To feature a specific one, set `youtube.pinnedVideo` in the links config.
-- **Preview locally:** `npm run dev`, then open http://localhost:5173/info or /art
-- **Refresh the video by hand:** `npm run info:youtube`, or run the workflow from the Actions tab
+- **Preview locally:** `npm run dev`, then open http://localhost:5173/links or /art
+- **Refresh the video by hand:** `npm run links:youtube`, or run the workflow from the Actions tab
 
 ## 🎨 color codes
 

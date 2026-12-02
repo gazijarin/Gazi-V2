@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  gazijarin.com/info: your link-in-bio page
+//  gazijarin.com/links: your link-in-bio page
 //
 //  This is the only file you need to edit. Change a link, reorder sections,
 //  add or remove buttons, then commit. The page rebuilds and deploys on push.
