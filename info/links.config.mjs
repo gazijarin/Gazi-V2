@@ -16,7 +16,7 @@ export default {
   // Top of the page and link previews (WhatsApp, iMessage, etc.)
   name: "Gazi Jarin",
   handle: "@gazi.ai",
-  bio: "software engineer & artist",
+  bio: "software engineer & artist", // not shown on the page; used in link previews
   location: "nyc + toronto",
   website: { label: "gazijarin.com", url: "https://www.gazijarin.com/" },
   avatar: "/info-assets/avatar.jpg", // square photo; replace the file to change it
