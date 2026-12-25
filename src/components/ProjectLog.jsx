@@ -106,6 +106,163 @@ const projectLogs = {
       }
     ]
   },
+  "mom-magnet": {
+    title: "Building a fridge magnet that misses you when you don't call your mom",
+    date: "December 2026",
+    description: "I wanted to call my mom more, so I built an e-ink fridge magnet with a little creature inside who walks away from me the longer I don't.",
+    badge: { text: "Code on GitHub", href: "https://github.com/gazijarin/call-mom-magnet" },
+    video: "/assets/hardware/mom-magnet/magnet.mp4",
+    videoLabel: "The magnet on a fridge. The creature drifts away day by day, then comes back with hearts when a phone taps the magnet and calls Mom",
+    imageCaption: "on my fridge, sped up so you don't have to wait twelve days",
+    heroStyle: { maxWidth: "80%", margin: "40px auto" },
+    logs: [
+      {
+        title: "0. where it started",
+        content: [
+          { type: "text", value: "I don't call my mom as much as I should. I wanted something in my apartment that would make me feel a little guilty about it, and the fridge is the one place I walk past every single day." },
+          { type: "text", value: "The idea is that there's a creature living in the magnet. Right after I call my mom she's up close to the screen with hearts around her head, and then every day I don't call, she walks a bit further down this empty backrooms hallway. By day five she's tiny and crying. By day ten she's gone through the doorway at the end and it's just a hallway with a flickering light, which honestly makes me feel terrible, so it works." },
+          { type: "text", value: "To get her back I tap my phone on the little heart on the front. That calls my mom, and the magnet sees that I called and brings her back." }
+        ]
+      },
+      {
+        title: "1. the parts",
+        content: [
+          { type: "text", value: "Same as my other builds, I'm listing these the way I'd want someone to explain them to me." },
+          { type: "list", items: [
+            "The brain and the screen: Elecrow CrowPanel 4.2\" e-paper. It's an ESP32-S3 (a tiny computer with WiFi) that comes with the screen already attached, so there's no wiring between the two. E-paper is the same kind of screen a Kindle has. It only uses power when the picture changes, which is what makes a battery-powered magnet possible at all.",
+            "The battery: a 2000mAh LiPo. It's flat, so it hides behind the screen. My rough guess is a few months per charge.",
+            "The tap: an NTAG215 NFC sticker, 25mm. Get the anti-metal kind. Regular NFC stickers don't work well when they're sitting on metal, and a fridge is a lot of metal.",
+            "The magnets: six of them, 10 x 3mm. They're small but they snap together hard enough to chip, so glue them in one at a time and keep the others far away.",
+            "The case: two 3D printed pieces, a frame for the front and a back that clicks into it.",
+            "Everything else: soldering iron, heat-shrink tubing, super glue."
+          ]},
+          { type: "tip", value: "Before you build anything, stick a loose magnet on your fridge. A lot of stainless steel doors aren't actually magnetic. If yours isn't, try the side." }
+        ]
+      },
+      {
+        title: "2. how it works",
+        content: [
+          { type: "text", value: "I assumed the magnet and my phone would have to talk to each other somehow, but they never do. The NFC sticker doesn't even have anything saved on it. My iPhone just recognizes that specific sticker and runs a shortcut, and the shortcut does two things: it writes the word \"called\" to a free website called Adafruit IO, and then it calls my mom. The magnet checks that same website over WiFi." },
+          { type: "diagram", value: "  [ iPhone ]  -- tap -->  [ NFC sticker ]\n      |\n      |  runs a shortcut\n      |\n      +-->  calls my mom\n      |\n      +-->  writes \"called\"  -->  [ Adafruit IO ]\n                                        |\n                                        |  checked over WiFi\n                                        v\n                                   [ magnet ]" },
+          { type: "text", value: "To save battery it's asleep almost the whole time. During the day it wakes up every five minutes so she can blink, and every thirty minutes it checks if I've called. At night it only checks every three hours and she doesn't blink, because she's asleep too." }
+        ]
+      },
+      {
+        title: "3. the art",
+        content: [
+          { type: "text", value: "There are 20 different screens for how far away she is, and each one has a second version where she blinks, or cries, or one of the ceiling lights flickers. Only a small part of the picture is different between the two, so the screen can swap them quickly without doing that full black flash e-paper does." },
+          { type: "image", value: "/assets/hardware/mom-magnet/days.png", alt: "Day 0, day 5 and day 10" },
+          { type: "text", value: "This is day 0, day 5 and day 10. The screen is 400 x 300 and everything is only black or white. If you zoom in, all the grey in the hallway is just tiny dots." },
+          { type: "text", value: "And here's every screen in a row, the way they look before they go on the magnet:" },
+          { type: "image", value: "/assets/hardware/mom-magnet/story.gif", alt: "The creature starts happy and close, then drifts down an empty hallway until she's gone" }
+        ]
+      },
+      {
+        title: "4. things that went wrong",
+        content: [
+          { type: "text", value: "There are two versions of the same board: Elecrow sells a v1.0 and a v1.2 under the exact same name, and they have completely different screen chips inside. They even disagree on how to say \"I'm busy\". One turns a pin on while it's working and the other turns it off. Mine is the v1.2, which also needs an extra pin powered on before the screen does anything. If yours stays blank, check which version you have first." },
+          { type: "text", value: "It kept getting the wrong time: the board doesn't know what time it is, so it has to ask the internet. Sometimes the answer it got back was a saved copy from a few minutes earlier. That matters when the whole project is about how long it's been since something happened. The fix was adding a different number to the end of every request so it never gets an old answer." },
+          { type: "text", value: "The battery didn't fit: the battery comes with a PH2.0 plug and the board has an SH1.0 socket, which is much smaller. So the battery's plug has to come off and a new one gets soldered on." },
+          { type: "tip", value: "Cut the battery wires one at a time. If you cut both at once the scissors connect them and short the battery. And check plus and minus against the markings on the board, because the wire colors don't always match." }
+        ]
+      },
+      {
+        title: "5. the case",
+        content: [
+          { type: "text", value: "I wanted it to look thin, but there's a battery and six magnets that have to go somewhere. So the frame on the front is slim, and everything thick is in a smaller box behind the screen where you can't see it from the front. It ends up looking like it's floating a little bit off the fridge." },
+          { type: "image", value: "/assets/hardware/mom-magnet/inside.png", alt: "The layers of the case: frame, board, battery, back and magnets" },
+          { type: "text", value: "The NFC sticker goes on the inside, right behind the heart. The plastic there is under a millimeter thick so the phone can still read it." }
+        ]
+      },
+      {
+        title: "6. if you want to make one",
+        content: [
+          { type: "text", value: "I put all of it on my GitHub: the code, the art, the files for the case, and the steps in order. You can swap in your own character if you want, or make it about someone other than your mom. I'd just ask that you don't sell her." },
+          { type: "text", value: "Also, call your mom." }
+        ]
+      }
+    ]
+  },
+  "cyborg-eye": {
+    title: "Building a cyborg eye out of my own eye",
+    date: "October 2026",
+    description: "I filmed my own eye, turned it into pixels, and put it on a tiny round screen that blinks, winks, and looks where I'm turning my head.",
+    image: "/assets/hardware/cyborg-eye/header.jpg",
+    imageCaption: "me and my other eye",
+    heroStyle: { maxWidth: "60%", margin: "40px auto" },
+    logs: [
+      {
+        title: "0. where it started",
+        content: [
+          { type: "text", value: "I've always liked cyborg characters, but the eye is usually just a glowing red dot. I wanted one that looked like it used to be my actual eye before something happened to it." },
+          { type: "text", value: "So I propped up my phone, filmed my eye for about a minute while I blinked and looked around and winked, and used that footage for everything. The screen is 32mm across, so the eye on it is about life size." },
+          { type: "video", value: "/assets/hardware/cyborg-eye/eye.mp4", label: "The pixel eye blinking, glancing left and right, smiling and winking", maxWidth: "420px" },
+          { type: "text", value: "This is what plays on it. Those are all my real blinks." }
+        ]
+      },
+      {
+        title: "1. the parts",
+        content: [
+          { type: "text", value: "This one has a surprisingly short parts list, because the main board does almost everything." },
+          { type: "list", items: [
+            "The brain and the screen: Waveshare ESP32-S3 Touch LCD 1.28. It's a round 240 x 240 screen with the computer already on the back of it. It also has a motion sensor built in, which I ended up using a lot more than I expected.",
+            "The battery: a small square LiPo, about 25mm on each side. It goes behind my ear instead of on my face, I'll get to that.",
+            "The housing: 3D printed in one piece, plus a cap that presses into the back so the electronics never touch my skin."
+          ]}
+        ]
+      },
+      {
+        title: "2. making it look like a cyborg",
+        content: [
+          { type: "text", value: "I wrote a Python script that takes frames from the video and restyles them. First it flattens the colors so it looks like anime shading, then it turns everything into chunky pixels, then it cools the colors down, then it replaces my iris with a grey one that has a sharper pupil. You can watch it happen one step at a time here:" },
+          { type: "video", value: "/assets/hardware/cyborg-eye/build-log.mp4", label: "The eye changing step by step, from phone video to finished cyborg eye", maxWidth: "480px" },
+          { type: "text", value: "The black squares are fake dead pixels. I added four of them so the screen looks damaged, and they stay in the same spot in every frame, the way real ones would." },
+          { type: "text", value: "The hardest part was the eyelashes. Once you shrink them down to pixels that big, they just turn into a grey smudge. I had to make the script treat the lashes separately, so each pixel there ends up as mostly lash or mostly skin instead of a blend of the two." }
+        ]
+      },
+      {
+        title: "3. the animation",
+        content: [
+          { type: "text", value: "The whole thing is only eight pictures. Everything the eye does is just those eight shown in a different order." },
+          { type: "image", value: "/assets/hardware/cyborg-eye/frames.png", alt: "The eight frames: open, half, low, closed, look left, look right, smile and wink" },
+          { type: "text", value: "A blink is five of them in a row, and it takes about a fifth of a second:" },
+          { type: "code", value: "void blink() {\n  const uint16_t *seq[] = {eye_half, eye_low, eye_closed,\n                           eye_low, eye_half};\n  const uint16_t ms[] = {30, 30, 60, 40, 40};\n  play(seq, ms, 5);\n}" },
+          { type: "tip", value: "Make the timing random. Mine blinks every 2.5 to 6 seconds, and about one in five times it blinks twice. If it's perfectly regular it looks like a screensaver." }
+        ]
+      },
+      {
+        title: "4. making it follow my head",
+        content: [
+          { type: "text", value: "When you turn your head, your eyes actually move first and your head catches up. You never think about it, but it looks wrong when it's missing." },
+          { type: "text", value: "So the motion sensor checks how fast I'm turning. If I start turning left, the eye looks left right away. The tricky case is turning back to the front, because technically that's a turn to the right, and you don't want it to look right. So the code keeps track of which way I was facing and lets the eye go back to the middle instead." },
+          { type: "text", value: "If I'm not moving it still looks around on its own every so often. It smiles sometimes, and every minute or so it winks." }
+        ]
+      },
+      {
+        title: "5. the housing",
+        content: [
+          { type: "text", value: "The first version was a round cap with some flat circuit lines coming off it. It held the screen fine but it looked like a gadget stuck to a face, and I wanted it to look like it was growing out of one." },
+          { type: "image", value: "/assets/hardware/cyborg-eye/evolution.jpg", alt: "Three versions of the housing, from a plain cap to branching tendrils" },
+          { type: "text", value: "By the third version it had these thick tendrils coming out of the cup toward my ear, my eyebrow and my cheek, with thinner circuit lines branching off between them. The whole shape is made by code too. It's wrapped around a rough model of my head so that it curves the way my face does." },
+          { type: "video", value: "/assets/hardware/cyborg-eye/turntable.mp4", label: "The 3D printed housing spinning around", maxWidth: "480px" }
+        ]
+      },
+      {
+        title: "6. where the battery goes",
+        content: [
+          { type: "text", value: "I didn't want a battery sitting on my face, both for the weight and because it's a battery on my face. It hangs behind my ear in a little pod with a hook, kind of like the end of a pair of glasses, and one thin cable runs from there to the eye." },
+          { type: "text", value: "It also means nothing pulls on the eyepiece when I talk. There's no power switch, I just unplug the cable." },
+          { type: "tip", value: "If you're going to film a screen, check it on your phone camera first. Mine is set so the backlight flickers 20,000 times a second, which is fast enough that the camera doesn't pick up those dark bands." }
+        ]
+      },
+      {
+        title: "How it looks now",
+        content: [
+          { type: "text", value: "It's a bit unsettling to hold your own eye and have it wink at you, but I think that means it came out right." }
+        ]
+      }
+    ]
+  },
   "grass-cyberdeck": {
     title: "Grass Cyberdeck build",
     date: "May 2026",
@@ -254,7 +411,23 @@ const ProjectLog = () => {
         case "image":
           return (
             <div key={i} className="article-image-container">
-              <img src={item.value} alt="Project detail" className="article-image" />
+              <img src={item.value} alt={item.alt || "Project detail"} className="article-image" />
+            </div>
+          );
+        case "video":
+          return (
+            <div key={i} className="article-image-container" style={{ maxWidth: item.maxWidth }}>
+              <video
+                src={item.value}
+                poster={item.value.replace(".mp4", "-poster.jpg")}
+                aria-label={item.label}
+                className="article-image"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+              />
             </div>
           );
         case "list":
@@ -316,10 +489,24 @@ const ProjectLog = () => {
         <div className="project-log-header">
           <h1 className="project-log-title">{project.title}</h1>
           
-          {project.image && (
+          {(project.image || project.video) && (
             <div className="project-log-hero-wrapper" style={project.heroStyle || {}}>
               <div className="project-log-hero-container">
-                <img src={project.image} alt={project.title} className="project-log-hero" />
+                {project.video ? (
+                  <video
+                    src={project.video}
+                    poster={project.video.replace(".mp4", "-poster.jpg")}
+                    aria-label={project.videoLabel}
+                    className="project-log-hero"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                  />
+                ) : (
+                  <img src={project.image} alt={project.title} className="project-log-hero" />
+                )}
               </div>
               {project.imageCaption && (
                 <p className="project-log-hero-caption">{project.imageCaption}</p>

@@ -6,10 +6,81 @@
 
 #hardware-projects .section-header {
   display: flex;
+  align-items: center;
+}
+
+#hardware-projects .section-header::after {
+  order: 1;
+  flex-grow: 1;
+  width: auto;
+}
+
+/* Carousel: 3 cards on desktop, 2 on tablets, 1 (plus a peek of the next) on phones */
+.hardware-track {
+  --cards: 3;
+  --gap: 10px;
+  display: flex;
+  gap: var(--gap);
+  margin: 0;
+  padding: 10px 0 14px; /* room for the hover lift */
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hardware-track::-webkit-scrollbar {
+  display: none;
+}
+
+.hardware-track:focus-visible {
+  outline: 2px solid var(--green-bright);
+  outline-offset: 4px;
+  border-radius: 16px;
 }
 
 #hardware-projects .fade-in-section {
-  height: 100%;
+  flex: 0 0 calc((100% - (var(--cards) - 1) * var(--gap)) / var(--cards));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.hardware-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  order: 2;
+  margin-left: 20px;
+}
+
+.hardware-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--green-bright);
+  background: transparent;
+  border: 1px solid var(--lightest-navy);
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+.hardware-arrow:hover:not(:disabled) {
+  background-color: var(--lightest-navy);
+}
+
+.hardware-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (max-width: 1080px) {
+  .hardware-track {
+    --cards: 2;
+  }
 }
 
 .project-image-container {
@@ -92,5 +163,9 @@
 @media only screen and (max-width: 600px) {
   #hardware-projects {
     padding: 60px 0;
+  }
+
+  .hardware-track {
+    --cards: 1.12;
   }
 }

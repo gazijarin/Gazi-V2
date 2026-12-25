@@ -13,6 +13,20 @@ const spotlightProjects = {
     link: "https://github.com/gazijarin/Blob",
     image: "/assets/blob.png",
   },
+  "Shadow Snapshot": {
+    title: "shadow snapshot",
+    desc: "A platformer where the level is made of real shadows on your wall. Take a snapshot and a shadow freezes into a platform.",
+    techStack: "GODOT, TOUCHDESIGNER, PYTHON",
+    link: "https://github.com/gazijarin/shadow-snapshot",
+    image: "/assets/shadowsnapshot.jpg",
+  },
+  "It's Giving": {
+    title: "it's giving...",
+    desc: "Make a face at your webcam and it puts the matching meme over your head. It works on Zoom calls too.",
+    techStack: "PYTHON (MEDIAPIPE, OPENCV)",
+    link: "https://github.com/gazijarin/itsgiving",
+    image: "/assets/itsgiving.jpg",
+  },
   "No Man's Land": {
     title: "no man's land",
     desc: "A third-person survival-mode game where you battle against time and space to return to Earth.",
@@ -20,14 +34,6 @@ const spotlightProjects = {
     link: "https://github.com/slakh96/no-mans-land",
     open: "https://gazijarin.itch.io/no-mans-land",
     image: "/assets/nomansland.png",
-  },
-  "Tall Tales": {
-    title: "tall tales",
-    desc: "A multi-player story-telling web game for 3-5 players. Its usage of sockets to allow for concurrent gameplay, connecting friends across the internet.",
-    techStack: "NODE.JS (SOCKET.IO), REACT.JS, MONGODB",
-    link: "https://github.com/gazijarin/TallTales",
-    open: "https://talltales.herokuapp.com/",
-    image: "/assets/talltales.png",
   },
   Portfolio: {
     title: "portfolio.js",
@@ -52,11 +58,10 @@ const projects = {
     link: "https://github.com/gazijarin/TDSBHomeworkManagement",
     open: "https://tdsb-app.herokuapp.com/",
   },
-  "Adam A.I.": {
-    desc: "A self-learning A.I. that learns to traverse through a complex maze using the genetic algorithm.",
-    techStack: "Javascript, HTML / CSS",
-    link: "https://github.com/gazijarin/adamai",
-    open: "https://gazijarin.github.io/AdamAI/",
+  "Tall Tales": {
+    desc: "A multi-player story-telling web game for 3-5 players. Its usage of sockets to allow for concurrent gameplay, connecting friends across the internet.",
+    techStack: "Node.js (Socket.io), React.js, MongoDB",
+    link: "https://github.com/gazijarin/TallTales",
   },
   /*
   "Distributed Logging and Monitoring System": {
