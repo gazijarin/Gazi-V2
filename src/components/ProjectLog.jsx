@@ -107,7 +107,7 @@ const projectLogs = {
     ]
   },
   "mom-magnet": {
-    title: "Building a fridge magnet that misses you when you don't call your mom",
+    title: "Building a fridge magnet that guilt trips you",
     date: "December 2026",
     description: "I wanted to call my mom more, so I built an e-ink fridge magnet with a little creature inside who walks away from me the longer I don't.",
     badge: { text: "Code on GitHub", href: "https://github.com/gazijarin/call-mom-magnet" },

@@ -16,6 +16,9 @@ import "./App.css";
 import "./styles/Global.css";
 import "./styles/RobotGame.css";
 
+// Set to true to bring game mode back to the site.
+const GAME_MODE_ENABLED = false;
+
 function App() {
   const { pathname } = useLocation();
   const [gameActive, setGameActive] = useState(false);
@@ -28,7 +31,7 @@ function App() {
   return (
     <div className="App">
       <NavBar />
-      <div className="game-toggle-fixed">
+      {GAME_MODE_ENABLED && <div className="game-toggle-fixed">
         <div className="game-toggle-row">
           <button
             className={`game-toggle-btn${gameActive ? " game-toggle-btn--on" : ""}`}
@@ -66,9 +69,9 @@ function App() {
             <div className="robot-game-info-goal">collect your scattered brain cells</div>
           </div>
         )}
-      </div>
+      </div>}
       <SidebarNav />
-      <RobotGame active={gameActive} />
+      {GAME_MODE_ENABLED && <RobotGame active={gameActive} />}
       <div id="content">
         <Routes>
           <Route
